@@ -136,7 +136,7 @@ public class ShellTools : IDisposable
         //Fetch LS Data and Create Cache Table
         DateTime cacheDate = DateTime.Now;
         string shellName = "";
-        string shellDc = Plugin.PlayerState.CurrentWorld.Value.DataCenter.Value.Name.ToString();
+        string shellDc = Plugin.DataManager.GetExcelSheet<WorldDCGroupType>().GetRow(Plugin.PlayerState.CurrentWorld.Value.Unknown0).Name.ToString();//Plugin.PlayerState.CurrentWorld.Value.DataCenter.Value.Name.ToString();
         string shellHomeWorld = Plugin.PlayerState.HomeWorld.Value.Name.ToString();
         string listName = "";
         string mergeListName = "";
@@ -510,7 +510,7 @@ public class ShellTools : IDisposable
 
     public void TEMPUpdateCWLSData() //temp method to update data from csv version 0 to 1
     {
-        string shellDc = Plugin.PlayerState.CurrentWorld.Value.DataCenter.Value.Name.ToString();
+        string shellDc = Plugin.DataManager.GetExcelSheet<WorldDCGroupType>().GetRow(Plugin.PlayerState.CurrentWorld.Value.Unknown0).Name.ToString();//Plugin.PlayerState.CurrentWorld.Value.DataCenter.Value.Name.ToString();
 
         DataTable updateTable = new DataTable();
         updateTable.Columns.Add("member", typeof(string));
