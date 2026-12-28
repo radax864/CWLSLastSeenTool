@@ -5,6 +5,7 @@ using Dalamud.Interface.Windowing;
 using Dalamud.Bindings.ImGui;
 using CWLSLastSeenTool.Utils;
 using Dalamud.Interface;
+using Lumina.Excel.Sheets;
 
 namespace CWLSLastSeenTool.Windows;
 
@@ -450,11 +451,16 @@ public class MainWindow : Window, IDisposable
         ImGui.SameLine();
         if (Plugin.PlayerState.CurrentWorld.IsValid)
         {
-            ImGui.Text($"Current World (DC): {Plugin.PlayerState.CurrentWorld.Value.Name.ToString()} ({Plugin.PlayerState.CurrentWorld.Value.DataCenter.Value.Name.ToString()})");
+            //ImGui.Text($"Current World (DC): {Plugin.PlayerState.CurrentWorld.Value.Name.ToString()} ({Plugin.PlayerState.CurrentWorld.Value.DataCenter.Value.Name.ToString()})"); update this to use rowref LogicalDataCenter in 8.0
+            ImGui.Text($"Current World (DC):");
+            ImGui.SameLine();
+            ImGui.TextColored(vectGreen, $"{Plugin.PlayerState.CurrentWorld.Value.Name.ToString()} ({Plugin.DataManager.GetExcelSheet<WorldDCGroupType>().GetRow(Plugin.PlayerState.CurrentWorld.Value.Unknown0).Name.ToString()})");
         }
         else
         {
-            ImGui.Text("Current World (DC): Unavailable");
+            ImGui.Text("Current World (DC):");
+            ImGui.SameLine();
+            ImGui.TextColored(vectGray, "Unavailable");
         }
         
         if (Configuration.EnableDEBUGInfo)
